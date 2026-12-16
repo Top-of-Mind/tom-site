@@ -36,7 +36,7 @@ export default function RootLayout({
     <html lang="en" className={`scroll-smooth ${geist.variable} ${geistMono.variable}`}>
       <head>
         {/* Impact.com site verification. Impact requires the `value` attribute, not `content`. */}
-        <meta name="impact-site-verification" {...{ value: "3eae699c-7708-48ae-99e0-316834b237ed" }} />
+        <meta name="impact-site-verification" {...{ value: "b1b81524-09f6-4723-8e64-0a94200df9b2" }} />
       </head>
       <body className="font-sans antialiased">
         {children}
