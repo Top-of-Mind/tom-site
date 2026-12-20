@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Playbooks from "@/components/Playbooks";
 import Partners from "@/components/Partners";
-import Process from "@/components/Process";
 // import Testimonials from "@/components/Testimonials";
 import Focus from "@/components/Focus";
 import Contact from "@/components/Contact";
@@ -15,7 +14,6 @@ export default function Home() {
       <Hero />
       <Playbooks />
       <Partners />
-      <Process />
       {/* <Testimonials /> */}
       <Focus />
       <Contact />
