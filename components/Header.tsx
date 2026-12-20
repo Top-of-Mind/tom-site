@@ -10,6 +10,9 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Bumped on each logo click; used as a key so the filament animation
+  // restarts even on rapid repeat clicks. 0 = never clicked (stay dark).
+  const [lightCount, setLightCount] = useState(0);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -48,15 +51,41 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center gap-3 group">
-            <Image
-              src="/images/tom-logo.png"
-              alt="Top of Mind Labs logo"
-              width={101}
-              height={148}
-              priority
-              className="h-8 w-auto"
-            />
+          <Link
+            href="/"
+            onClick={() => setLightCount((n) => n + 1)}
+            className="flex items-center gap-3 group"
+          >
+            <span className="relative inline-block">
+              {lightCount > 0 && (
+                <motion.span
+                  key={`halo-${lightCount}`}
+                  aria-hidden
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: [0, 0.5, 0.15, 0.9, 0.9, 0], scale: [0.6, 1, 0.9, 1.1, 1.1, 1] }}
+                  transition={{ duration: 1.6, times: [0, 0.06, 0.12, 0.25, 0.65, 1], ease: "easeOut" }}
+                  className="pointer-events-none absolute left-1/2 top-[38%] -ml-5 -mt-5 h-10 w-10 rounded-full bg-[radial-gradient(circle,hsl(var(--glow)/0.55)_0%,hsl(var(--glow)/0.18)_45%,transparent_70%)]"
+                />
+              )}
+              <Image
+                src="/images/tom-logo.png"
+                alt="Top of Mind Labs logo"
+                width={101}
+                height={148}
+                priority
+                className="relative h-8 w-auto"
+              />
+              {lightCount > 0 && (
+                <motion.span
+                  key={`filament-${lightCount}`}
+                  aria-hidden
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 1, 0.3, 1, 1, 0] }}
+                  transition={{ duration: 1.6, times: [0, 0.06, 0.12, 0.25, 0.65, 1], ease: "easeOut" }}
+                  className="logo-filament pointer-events-none absolute inset-0 bg-[hsl(var(--glow))]"
+                />
+              )}
+            </span>
             <span className="text-sm font-medium text-foreground tracking-widest uppercase">
               Top of Mind Labs
             </span>

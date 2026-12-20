@@ -17,6 +17,7 @@
     --accent-hover: 5 47% 52%;       /* rose, pressed */
     --accent-soft: 8 70% 95%;         /* pale rose tint */
     --accent-foreground: 40 44% 99%; /* near-white on rose */
+    --glow: 42 100% 58%;             /* lit filament, logo click */
   }
 }
 
@@ -35,6 +36,11 @@
   }
 
   /* Tabular numerals for dashboard-style stat tiles */
+  .logo-filament {
+    -webkit-mask: url("/images/tom-logo-filament.png") center / 100% 100% no-repeat;
+    mask: url("/images/tom-logo-filament.png") center / 100% 100% no-repeat;
+  }
+
   .nums {
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
